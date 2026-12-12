@@ -517,6 +517,44 @@ Notes:
 - History compression was left out of the combined runs, given its ~1%
   effect at these lengths.
 
+### 9.3 Stability over three trials (2026-12-11)
+
+Baseline and A+C were each run twice more on the 10-task subset with the same
+§5 flags (`benchmarks/results/{baseline,combo_ac}_trial{2,3}_subset10/`, at
+commit ed9b1c3, 0 errored episodes). Trial 1 is the run in §9.2. Each trial is
+20 episodes (10 tasks × 2 repeats).
+
+| Run | Trial | Success | Input tokens per step | Tokens per episode | Steps per episode |
+|---|---|---|---|---|---|
+| Baseline | 1 | 13/20 | 13,779 | 134.7k | 9.7 |
+| Baseline | 2 | 15/20 | 12,782 | 108.2k | 8.4 |
+| Baseline | 3 | 13/20 | 13,272 | 107.7k | 8.1 |
+| A+C | 1 | 17/20 | 4,679 | 36.3k | 7.6 |
+| A+C | 2 | 17/20 | 4,720 | 43.1k | 8.9 |
+| A+C | 3 | 17/20 | 4,686 | 37.0k | 7.8 |
+
+Means (standard deviation over the three trials):
+
+| Run | Success | Input tokens per step | Tokens per episode |
+|---|---|---|---|
+| Baseline | 13.7/20 (1.2) | 13,278 (499) | 116.9k (15.4k) |
+| A+C | 17.0/20 (0.0) | 4,695 (22) | 38.8k (3.7k) |
+| Change | +3.3 | −64.6% | −66.8% |
+
+- Input tokens per step is very stable: within ±4% across baseline trials and
+  ±0.5% across A+C trials, so the −65% saving is far larger than the noise.
+- Tokens per episode varies more, because failed episodes run to the step
+  limit. Baseline trial 1 had more of those (9.7 steps per episode).
+- Success: A+C scored 17/20 in all three trials, and the baseline 13–15/20.
+  Per task, both solve ExpenseDeleteSingle and SimpleSmsSend every time, and
+  both mostly fail TasksHighPriorityTasksDueOnDate (A+C 1 of 6, baseline 0 of
+  6). Most of A+C's lead comes from MarkorCreateNote (6/6 vs 3/6) and
+  SimpleCalendarDeleteEventsOnRelativeDay (6/6 vs 3/6).
+- Baseline trial 1 was assembled from runs on older code (commit 55ddaf5,
+  uncommitted changes; §7). Trials 2 and 3 ran on ed9b1c3 with all flags off,
+  where the prompts match the original M3A byte for byte (tested). Its
+  per-step tokens agree with trials 2 and 3 to within 8%.
+
 Not yet implemented:
 - dropping the duplicate raw screenshot
 - downscaling screenshots

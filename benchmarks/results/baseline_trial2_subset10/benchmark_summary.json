@@ -1,0 +1,147 @@
+{
+  "started_at": "2026-12-11T15:59:22",
+  "updated_at": "2026-12-11T16:28:22",
+  "config": {
+    "agent_name": "m3a_gemini_gcp",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.0,
+    "llm_seed": 0,
+    "thinking_level": null,
+    "m3a_compact_elements": false,
+    "m3a_lean_summary": false,
+    "m3a_merged_summary": false,
+    "m3a_history_window": 0,
+    "suite_family": "android_world",
+    "tasks": [
+      "ContactsAddContact",
+      "SystemWifiTurnOff",
+      "ExpenseDeleteSingle",
+      "MarkorCreateFolder",
+      "SimpleSmsSend",
+      "TasksHighPriorityTasksDueOnDate",
+      "ExpenseDeleteDuplicates",
+      "MarkorCreateNote",
+      "FilesDeleteFile",
+      "SimpleCalendarDeleteEventsOnRelativeDay"
+    ],
+    "task_list_file": "benchmarks/subset_10.txt",
+    "task_random_seed": 30,
+    "n_task_combinations": 2,
+    "fixed_task_seed": true,
+    "command": "run.py --agent_name=m3a_gemini_gcp --task_list_file=benchmarks/subset_10.txt --n_task_combinations=2 --fixed_task_seed --checkpoint_dir=/Users/aiden/android_world/runs/baseline_trial2",
+    "git": {
+      "commit": "ed9b1c30ed60a9793bd4986498cd56d21de57c25",
+      "branch": "main",
+      "dirty": false,
+      "changed_files": []
+    }
+  },
+  "prices_per_mtok": null,
+  "totals": {
+    "episodes": 20,
+    "completed": 20,
+    "errors": 0,
+    "successes": 15,
+    "success_rate": 0.75,
+    "sum_input_tokens": 2147304,
+    "sum_output_tokens": 17325,
+    "sum_thinking_tokens": 0,
+    "sum_cached_tokens": 34612,
+    "sum_total_tokens": 2164629,
+    "mean_total_tokens": 108231.45,
+    "mean_total_tokens_success": 117768.6,
+    "total_tokens_per_success": 144308.6,
+    "mean_tokens_per_step": 12403.425396825396,
+    "mean_steps": 8.4,
+    "mean_steps_success": 9.066666666666666,
+    "mean_steps_over_optimal_success": 1.9977777777777779,
+    "llm_calls": 315,
+    "llm_failed_calls": 0,
+    "llm_retries": 0,
+    "sum_run_time_s": 1646.0545861721039,
+    "mean_run_time_s": 82.3027293086052,
+    "sum_llm_time_s": 539.2254569530487
+  },
+  "per_task": {
+    "ContactsAddContact": {
+      "episodes": 2,
+      "errors": 0,
+      "success_rate": 0.5,
+      "mean_total_tokens": 115272.5,
+      "mean_steps": 9.5,
+      "mean_run_time_s": 119.1339260339737
+    },
+    "ExpenseDeleteDuplicates": {
+      "episodes": 2,
+      "errors": 0,
+      "success_rate": 0.5,
+      "mean_total_tokens": 62442.5,
+      "mean_steps": 5.5,
+      "mean_run_time_s": 50.88336157798767
+    },
+    "ExpenseDeleteSingle": {
+      "episodes": 2,
+      "errors": 0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 46189.5,
+      "mean_steps": 5.0,
+      "mean_run_time_s": 43.367743492126465
+    },
+    "FilesDeleteFile": {
+      "episodes": 2,
+      "errors": 0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 195952.0,
+      "mean_steps": 16.5,
+      "mean_run_time_s": 142.1655775308609
+    },
+    "MarkorCreateFolder": {
+      "episodes": 2,
+      "errors": 0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 62391.5,
+      "mean_steps": 5.0,
+      "mean_run_time_s": 55.673028349876404
+    },
+    "MarkorCreateNote": {
+      "episodes": 2,
+      "errors": 0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 227265.5,
+      "mean_steps": 13.0,
+      "mean_run_time_s": 109.010906457901
+    },
+    "SimpleCalendarDeleteEventsOnRelativeDay": {
+      "episodes": 2,
+      "errors": 0,
+      "success_rate": 0.5,
+      "mean_total_tokens": 141036.5,
+      "mean_steps": 10.5,
+      "mean_run_time_s": 96.07736265659332
+    },
+    "SimpleSmsSend": {
+      "episodes": 2,
+      "errors": 0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 107533.5,
+      "mean_steps": 7.5,
+      "mean_run_time_s": 87.21621644496918
+    },
+    "SystemWifiTurnOff": {
+      "episodes": 2,
+      "errors": 0,
+      "success_rate": 1.0,
+      "mean_total_tokens": 89596.5,
+      "mean_steps": 8.5,
+      "mean_run_time_s": 84.36149942874908
+    },
+    "TasksHighPriorityTasksDueOnDate": {
+      "episodes": 2,
+      "errors": 0,
+      "success_rate": 0.0,
+      "mean_total_tokens": 34634.5,
+      "mean_steps": 3.0,
+      "mean_run_time_s": 35.13767111301422
+    }
+  }
+}
