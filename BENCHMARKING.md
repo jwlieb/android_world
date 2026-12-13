@@ -581,6 +581,14 @@ Not yet implemented:
   it — check the current docs) recommends temperature 1.0 and warns low values
   can cause looping. The baseline uses 0. Keep it at 0 for comparisons with
   this baseline.
+- **Emulator hangs or exits with code 139** ("hanging thread QEMU2" in its
+  log): the Mac was overloaded. On 2026-12-11 the cause was stray Python
+  scripts left running at full CPU by another benchmark's agents (load near
+  100). Check `top` for CPU-heavy processes you started and stop them, delete
+  the `*.lock` files in `~/.android/avd/AndroidWorldAvd.avd/` if the
+  emulator then refuses to start, and restart
+  it with the §3.2 command. Rerunning the same `run.py` command redoes only the
+  errored and missing episodes.
 - `python run.py --helpshort` exits with code 1; that is absl's normal
   behavior.
 - The `google.api_core` Python 3.11 end-of-life warning is harmless.
